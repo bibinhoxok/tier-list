@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tier List Maker</title>
+    <!-- Tailwind CSS CDN from unpkg -->
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style type="text/css">
+        :root {
+            --background-primary: #282a36;
+            --background-secondary: #21222C;
+            --background-tertiary: #191A21;
+            --current-line: #44475a;
+            --selection: #44475a;
+            --foreground: #f8f8f2;
+            --comment: #6272a4;
+            --cyan: #8be9fd;
+            --green: #50fa7b;
+            --orange: #ffb86c;
+            --pink: #ff79c6;
+            --purple: #bd93f9;
+            --red: #ff5555;
+            --yellow: #f1fa8c;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-[var(--background-primary)] min-h-screen text-[var(--foreground)] p-4 font-sans flex flex-col items-center [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-[var(--background-tertiary)] [&::-webkit-scrollbar-thumb]:bg-[var(--comment)] [&::-webkit-scrollbar-thumb]:rounded [&::-webkit-scrollbar-thumb]:hover:bg-[var(--comment)] [&.dragging_*]:select-none">
+
+    <header class="mb-8 mt-4 w-full max-w-7xl flex justify-start">
+        <div class="inline-flex items-center mb-2 group cursor-text -ml-4"
+            onclick="document.getElementById('tier-list-title').focus()">
+            <div
+                class="relative flex items-end group-focus-within:bg-[var(--background-tertiary)]/50 group-focus-within:border group-focus-within:border-[var(--current-line)]/50 rounded-lg px-4 py-2 transition-colors">
+                <h1 id="tier-list-title" contenteditable="true" spellcheck="false"
+                    class="text-4xl font-extrabold bg-[var(--foreground)] bg-clip-text text-transparent outline-none transition-transform inline-block min-w-[200px] caret-[var(--foreground)]">
+                    Tier List Maker (edit title here)</h1>
+                <i data-lucide="pencil"
+                    class="w-5 h-5 ml-2 mb-1 text-[var(--comment)] opacity-0 group-hover:opacity-100 group-focus-within:opacity-0 transition-opacity flex-shrink-0"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex flex-col lg:flex-row w-full max-w-7xl gap-6 items-start justify-center">
+        <!-- Main Area -->
+        <div class="flex-1 w-full flex flex-col items-center min-w-0 max-w-5xl">
+            <!-- Main Tier List Container -->
+            <div class="w-full bg-[var(--background-secondary)] border-2 border-[var(--background-tertiary)] rounded-lg shadow-2xl overflow-hidden mb-8 flex flex-col"
+                id="tier-list-container">
+                <!-- JS will populate the tiers dynamically -->
+            </div>
+
+            <!-- Controls -->
+            <div class="w-full flex flex-col lg:flex-row lg:justify-between items-center gap-4 lg:gap-0 mb-4">
+                <h2 class="text-2xl font-bold text-[var(--foreground)] w-full text-center lg:text-left lg:w-auto mb-0">
+                    Item Bank</h2>
+                <div class="flex flex-wrap items-center justify-center lg:justify-end gap-2 lg:gap-3 w-full lg:w-auto">
+                    <button id="reset-board-btn"
+                        class="bg-[var(--current-line)] hover:bg-[var(--red)] text-[var(--foreground)] hover:text-[var(--background-primary)] font-medium py-2 px-3 rounded transition-colors shadow-sm cursor-pointer inline-flex items-center gap-2"
+                        title="Move all items to bank">
+                        <i data-lucide="archive-restore" class="w-5 h-5 pointer-events-none"></i>
+                    </button>
+                    <div class="w-[1px] bg-[var(--current-line)] my-1 mx-1"></div>
+                    <button id="export-btn"
+                        class="bg-[var(--current-line)] hover:bg-[var(--green)] text-[var(--foreground)] hover:text-[var(--background-primary)] font-medium py-2 px-3 rounded transition-colors shadow-sm cursor-pointer inline-flex items-center gap-2"
+                        title="Export Tier List">
+                        <i data-lucide="download" class="w-5 h-5 pointer-events-none"></i>
+                    </button>
+                    <input type="file" id="import-upload" accept=".json" class="hidden" title="Import Tier List"
+                        aria-label="Import Tier List" />
+                    <label for="import-upload"
+                        class="bg-[var(--current-line)] hover:bg-[var(--green)] text-[var(--foreground)] hover:text-[var(--background-primary)] font-medium py-2 px-3 rounded transition-colors shadow-sm cursor-pointer inline-flex items-center gap-2"
+                        title="Import Tier List">
+                        <i data-lucide="upload" class="w-5 h-5 pointer-events-none"></i>
+                    </label>
+                    <div class="w-[1px] bg-[var(--current-line)] my-1 mx-1"></div>
+                    <button id="add-example-btn"
+                        class="bg-[var(--current-line)] hover:bg-[var(--cyan)] text-[var(--foreground)] hover:text-[var(--background-primary)] font-medium py-2 px-4 rounded transition-colors shadow-sm cursor-pointer">Add
+                        Examples</button>
+                    <input type="file" id="image-upload" multiple accept="image/*" class="hidden" title="Upload Images"
+                        aria-label="Upload Images" />
+                    <label for="image-upload"
+                        class="bg-[var(--current-line)] hover:bg-[var(--cyan)] text-[var(--foreground)] hover:text-[var(--background-primary)] font-medium py-2 px-4 rounded transition-colors shadow-sm cursor-pointer inline-flex items-center gap-2">
+                        <i data-lucide="image-plus" class="w-5 h-5 pointer-events-none"></i>
+                        Upload Images
+                    </label>
+                </div>
+            </div>
+
+            <!-- Bank Container -->
+            <div class="w-full bg-[var(--background-secondary)] border-2 border-[var(--background-tertiary)] rounded-lg shadow-inner min-h-[150px] p-4 drop-zone flex flex-wrap gap-2 content-start transition-colors [&.hovered]:bg-[var(--foreground)]/5"
+                id="bank">
+                <!-- Draggable items will be appended here -->
+            </div>
+
+            <!-- Instructions -->
+            <div class="w-full mt-8 text-[var(--foreground)] text-sm px-2">
+                <h2 class="text-2xl font-bold text-[var(--foreground)] w-full text-center lg:text-left lg:w-auto mb-2">
+                    Instructions</h2>
+                <ul class="space-y-2 list-disc list-inside">
+                    <li><strong>Drag and drop</strong> to arrange items across tiers and the bank.</li>
+                    <li><strong>Ctrl + Click</strong> to select multiple items and move them together.</li>
+                    <li><strong>Shift + Click</strong> to select a range of items between your last selection and
+                        the
+                        clicked item.</li>
+                    <li><strong>Ctrl + Shift + Click</strong> to deselect a specific item.</li>
+                    <li><strong>Select an item</strong> to add a custom title or notes in the side panel.</li>
+                    <li><strong>Click a tier label</strong> to edit its name or change its color palette.</li>
+                    <li><strong>Import / Export</strong> your data to save and load your progress.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Right Panel - Item Details -->
+        <aside
+            class="w-80 shrink-0 self-center lg:self-start bg-[var(--background-secondary)] border-2 border-[var(--background-tertiary)] rounded-lg p-4 sticky top-4 flex flex-col overflow-y-auto min-h-[400px]"
+            id="item-details-panel">
+            <div class="flex items-center justify-between mb-4 border-b border-[var(--background-tertiary)] pb-2">
+                <h2 class="text-xl font-bold text-[var(--foreground)]">Item Details</h2>
+                <button id="close-panel-btn"
+                    class="text-[var(--comment)] hover:text-[var(--foreground)] transition-colors hidden"
+                    title="Close Panel">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="item-details-content" class="flex-1 flex flex-col gap-4">
+                <p class="text-[var(--comment)] text-center mt-10" id="empty-panel-msg">Select an item to view details
+                </p>
+                <div id="selected-item-view" class="hidden flex-col gap-4">
+                    <div id="selected-item-preview"
+                        class="w-full aspect-square bg-[var(--background-tertiary)] rounded-lg overflow-hidden flex items-center justify-center font-bold text-5xl shadow-inner">
+                        <!-- Preview goes here -->
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm text-[var(--comment)] font-medium">Item Title</label>
+                        <input type="text" id="item-title-input"
+                            class="w-full bg-[var(--background-primary)] border border-[var(--current-line)] rounded p-2 text-[var(--foreground)] placeholder-[var(--comment)] focus:outline-none focus:border-[var(--cyan)]"
+                            placeholder="Item Title" />
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm text-[var(--comment)] font-medium">Item Note</label>
+                        <textarea id="item-note-input"
+                            class="w-full bg-[var(--background-primary)] border border-[var(--current-line)] rounded p-2 text-[var(--foreground)] placeholder-[var(--comment)] focus:outline-none focus:border-[var(--cyan)] resize-none min-h-[100px]"
+                            placeholder="Add notes for this item..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer
+        class="mt-auto mb-6 text-center text-[var(--comment)] w-full max-w-7xl pt-6 border-t border-[var(--background-tertiary)]">
+        <p class="mt-2 text-xs opacity-75">@vacuous279</p>
+    </footer>
+
+    <script src="./js/state.js"></script>
+    <script src="./js/panel.js"></script>
+    <script src="./js/drag-drop.js"></script>
+    <script src="./js/tier.js"></script>
+    <script src="./js/item.js"></script>
+    <script src="./js/import-export.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+
+</html>
