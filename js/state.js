@@ -7,6 +7,7 @@ const exportBtn = document.getElementById('export-btn')
 const importUpload = document.getElementById('import-upload')
 const resetBoardBtn = document.getElementById('reset-board-btn')
 const tierListTitle = document.getElementById('tier-list-title')
+const moveSelectedToBankBtn = document.getElementById('move-selected-to-bank-btn')
 
 // Panel elements
 const emptyPanelMsg = document.getElementById('empty-panel-msg')

@@ -9,10 +9,15 @@ function setupDropZone(zone) {
         const afterElement = getDragAfterElement(zone, e.clientX, e.clientY)
 
         if (draggedElements.length > 0) {
+            const lastElement = draggedElements[draggedElements.length - 1]
             if (afterElement == null) {
-                draggedElements.forEach(el => zone.appendChild(el))
+                if (lastElement.parentElement !== zone || lastElement.nextElementSibling !== null) {
+                    draggedElements.forEach(el => zone.appendChild(el))
+                }
             } else {
-                draggedElements.forEach(el => zone.insertBefore(el, afterElement))
+                if (lastElement.parentElement !== zone || lastElement.nextElementSibling !== afterElement) {
+                    draggedElements.forEach(el => zone.insertBefore(el, afterElement))
+                }
             }
         }
     })
@@ -115,3 +120,25 @@ function addDragEvents(el) {
         document.querySelectorAll('.drop-zone').forEach(zone => zone.classList.remove('hovered'))
     })
 }
+
+// Global drag auto-scroll
+document.addEventListener('dragover', (e) => {
+    // Only auto-scroll when dragging something we care about
+    if (draggedElements.length === 0 && !draggedTier) return;
+
+    const threshold = 50; // pixels from the edge
+    const maxSpeed = 15;
+
+    let scrollY = 0;
+    if (e.clientY < threshold) {
+        // Scroll up
+        scrollY = -maxSpeed * (1 - e.clientY / threshold);
+    } else if (e.clientY > window.innerHeight - threshold) {
+        // Scroll down
+        scrollY = maxSpeed * (1 - (window.innerHeight - e.clientY) / threshold);
+    }
+
+    if (scrollY !== 0) {
+        window.scrollBy(0, scrollY);
+    }
+});

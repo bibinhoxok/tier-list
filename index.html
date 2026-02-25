@@ -5,9 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tier List Maker</title>
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
     <!-- Tailwind CSS CDN from unpkg -->
     <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
     <style type="text/css">
         :root {
             --background-primary: #282a36;
@@ -29,10 +34,21 @@
 </head>
 
 <body
-    class="bg-[var(--background-primary)] min-h-screen text-[var(--foreground)] p-4 font-sans flex flex-col items-center [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-[var(--background-tertiary)] [&::-webkit-scrollbar-thumb]:bg-[var(--comment)] [&::-webkit-scrollbar-thumb]:rounded [&::-webkit-scrollbar-thumb]:hover:bg-[var(--comment)] [&.dragging_*]:select-none">
+    class="bg-[var(--background-primary)] min-h-screen text-[var(--foreground)] p-4 flex flex-col items-center [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-[var(--background-tertiary)] [&::-webkit-scrollbar-thumb]:bg-[var(--comment)] [&::-webkit-scrollbar-thumb]:rounded [&::-webkit-scrollbar-thumb]:hover:bg-[var(--comment)] [&.dragging_*]:select-none"
+    style="font-family: 'Lexend', sans-serif;">
 
-    <header class="mb-8 mt-4 w-full max-w-7xl flex justify-start">
-        <div class="inline-flex items-center mb-2 group cursor-text -ml-4"
+    <header class="mb-4 mt-4 w-full max-w-7xl flex justify-start items-center">
+        <div class="ml-4 mr-2">
+            <svg class="w-12 h-12 text-[var(--foreground)]" fill="currentColor" viewBox="0 0 480 448">
+                <path
+                    d="M50 1C25.147 1 5 21.147 5 46s20.147 45 45 45h245c24.853 0 45-20.147 45-45S319.853 1 295 1zM5 221c0-24.853 20.147-45 45-45h380c24.853 0 45 20.147 45 45s-20.147 45-45 45H50c-24.853 0-45-20.147-45-45m0 173c0-24.853 20.147-45 45-45h180c24.853 0 45 20.147 45 45s-20.147 45-45 45H50c-24.853 0-45-20.147-45-45" />
+                <path
+                    d="M50 1C25.147 1 5 21.147 5 46s20.147 45 45 45h245c24.853 0 45-20.147 45-45S319.853 1 295 1zM5 221c0-24.853 20.147-45 45-45h380c24.853 0 45 20.147 45 45s-20.147 45-45 45H50c-24.853 0-45-20.147-45-45m0 173c0-24.853 20.147-45 45-45h180c24.853 0 45 20.147 45 45s-20.147 45-45 45H50c-24.853 0-45-20.147-45-45" />
+                <path
+                    d="M6 46C6 21.7 25.7 2 50 2V0C24.595 0 4 20.595 4 46zm44 44C25.7 90 6 70.3 6 46H4c0 25.405 20.595 46 46 46zm245 0H50v2h245zm44-44c0 24.3-19.699 44-44 44v2c25.405 0 46-20.595 46-46zM295 2c24.301 0 44 19.7 44 44h2c0-25.405-20.595-46-46-46zM50 2h245V0H50zm0 173c-25.405 0-46 20.595-46 46h2c0-24.301 19.7-44 44-44zm380 0H50v2h380zm46 46c0-25.405-20.595-46-46-46v2c24.301 0 44 19.699 44 44zm-46 46c25.405 0 46-20.595 46-46h-2c0 24.301-19.699 44-44 44zm-380 0h380v-2H50zM4 221c0 25.405 20.595 46 46 46v-2c-24.3 0-44-19.699-44-44zm46 127c-25.405 0-46 20.595-46 46h2c0-24.301 19.7-44 44-44zm180 0H50v2h180zm46 46c0-25.405-20.595-46-46-46v2c24.301 0 44 19.699 44 44zm-46 46c25.405 0 46-20.595 46-46h-2c0 24.3-19.699 44-44 44zm-180 0h180v-2H50zM4 394c0 25.405 20.595 46 46 46v-2c-24.3 0-44-19.7-44-44z" />
+            </svg>
+        </div>
+        <div class="inline-flex items-center mb-2 group cursor-text"
             onclick="document.getElementById('tier-list-title').focus()">
             <div
                 class="relative flex items-end group-focus-within:bg-[var(--background-tertiary)]/50 group-focus-within:border group-focus-within:border-[var(--current-line)]/50 rounded-lg px-4 py-2 transition-colors">
@@ -45,9 +61,10 @@
         </div>
     </header>
 
-    <div class="flex flex-col lg:flex-row w-full max-w-7xl gap-6 items-start justify-center">
+    <div class="flex flex-col lg:flex-row w-full max-w-7xl gap-6 items-start justify-center mt-4">
         <!-- Main Area -->
         <div class="flex-1 w-full flex flex-col items-center min-w-0 max-w-5xl">
+
             <!-- Main Tier List Container -->
             <div class="w-full bg-[var(--background-secondary)] border-2 border-[var(--background-tertiary)] rounded-lg shadow-2xl overflow-hidden mb-8 flex flex-col"
                 id="tier-list-container">
@@ -56,19 +73,25 @@
 
             <!-- Controls -->
             <div class="w-full flex flex-col lg:flex-row lg:justify-between items-center gap-4 lg:gap-0 mb-4">
-                <h2 class="text-2xl font-bold text-[var(--foreground)] w-full text-center lg:text-left lg:w-auto mb-0">
-                    Item Bank</h2>
+                <div class="flex items-center gap-2 w-full lg:w-auto mb-2 lg:mb-0">
+                    <h2 class="text-2xl font-bold text-[var(--foreground)] m-0">Item Bank</h2>
+                </div>
                 <div class="flex flex-wrap items-center justify-center lg:justify-end gap-2 lg:gap-3 w-full lg:w-auto">
+                    <button id="move-selected-to-bank-btn"
+                        class="bg-[var(--current-line)] hover:bg-[var(--red)] text-[var(--foreground)] hover:text-[var(--background-primary)] font-medium py-2 px-3 rounded transition-colors shadow-sm cursor-pointer inline-flex items-center gap-2"
+                        title="Move selected items to bank">
+                        <i data-lucide="corner-down-right" class="w-5 h-5 pointer-events-none"></i>
+                    </button>
                     <button id="reset-board-btn"
                         class="bg-[var(--current-line)] hover:bg-[var(--red)] text-[var(--foreground)] hover:text-[var(--background-primary)] font-medium py-2 px-3 rounded transition-colors shadow-sm cursor-pointer inline-flex items-center gap-2"
                         title="Move all items to bank">
                         <i data-lucide="archive-restore" class="w-5 h-5 pointer-events-none"></i>
                     </button>
-                    <div class="w-[1px] bg-[var(--current-line)] my-1 mx-1"></div>
-                    <button id="export-btn"
+                    <div class="w-[1px] h-6 bg-[var(--foreground)] my-1 mx-1"></div>
+                    <button id="screenshot-btn"
                         class="bg-[var(--current-line)] hover:bg-[var(--green)] text-[var(--foreground)] hover:text-[var(--background-primary)] font-medium py-2 px-3 rounded transition-colors shadow-sm cursor-pointer inline-flex items-center gap-2"
-                        title="Export Tier List">
-                        <i data-lucide="download" class="w-5 h-5 pointer-events-none"></i>
+                        title="Take Screenshot">
+                        <i data-lucide="camera" class="w-5 h-5 pointer-events-none"></i>
                     </button>
                     <input type="file" id="import-upload" accept=".json" class="hidden" title="Import Tier List"
                         aria-label="Import Tier List" />
@@ -77,7 +100,12 @@
                         title="Import Tier List">
                         <i data-lucide="upload" class="w-5 h-5 pointer-events-none"></i>
                     </label>
-                    <div class="w-[1px] bg-[var(--current-line)] my-1 mx-1"></div>
+                    <button id="export-btn"
+                        class="bg-[var(--current-line)] hover:bg-[var(--green)] text-[var(--foreground)] hover:text-[var(--background-primary)] font-medium py-2 px-3 rounded transition-colors shadow-sm cursor-pointer inline-flex items-center gap-2"
+                        title="Export Tier List">
+                        <i data-lucide="download" class="w-5 h-5 pointer-events-none"></i>
+                    </button>
+                    <div class="w-[1px] h-6 bg-[var(--foreground)] my-1 mx-1"></div>
                     <button id="add-example-btn"
                         class="bg-[var(--current-line)] hover:bg-[var(--cyan)] text-[var(--foreground)] hover:text-[var(--background-primary)] font-medium py-2 px-4 rounded transition-colors shadow-sm cursor-pointer">Add
                         Examples</button>
@@ -98,19 +126,44 @@
             </div>
 
             <!-- Instructions -->
-            <div class="w-full mt-8 text-[var(--foreground)] text-sm px-2">
+            <div class="w-full mt-8 text-[var(--foreground)] text-sm px-2 mb-4">
                 <h2 class="text-2xl font-bold text-[var(--foreground)] w-full text-center lg:text-left lg:w-auto mb-2">
                     Instructions</h2>
                 <ul class="space-y-2 list-disc list-inside">
-                    <li><strong>Drag and drop</strong> to arrange items across tiers and the bank.</li>
+                    <li><strong>Drag and drop</strong> to arrange items across tiers and the bank.
+                        <strong class="text-[var(--green)]">Dragging near the screen edges</strong> will
+                        <strong>auto-scroll</strong> the page.
+                    </li>
                     <li><strong>Ctrl + Click</strong> to select multiple items and move them together.</li>
-                    <li><strong>Shift + Click</strong> to select a range of items between your last selection and
-                        the
+                    <li><strong>Shift + Click</strong> to select a range of items between your last selection and the
                         clicked item.</li>
                     <li><strong>Ctrl + Shift + Click</strong> to deselect a specific item.</li>
                     <li><strong>Select an item</strong> to add a custom title or notes in the side panel.</li>
                     <li><strong>Click a tier label</strong> to edit its name or change its color palette.</li>
-                    <li><strong>Import / Export</strong> your data to save and load your progress.</li>
+                    <li><strong>Tier controls:</strong> Use the buttons on the right of a tier to <i data-lucide="plus"
+                            class="w-4 h-4 inline-block align-text-bottom text-[var(--comment)]"></i> <strong>add a tier
+                            below</strong>, <i data-lucide="corner-up-left"
+                            class="w-4 h-4 inline-block align-text-bottom text-[var(--comment)]"></i> <strong>move
+                            selected items</strong> to that tier, <i data-lucide="x"
+                            class="w-4 h-4 inline-block align-text-bottom text-[var(--comment)]"></i>
+                        <strong>remove</strong> the tier, or <i data-lucide="grip-vertical"
+                            class="w-4 h-4 inline-block align-text-bottom text-[var(--comment)]"></i> <strong>drag to
+                            reorder</strong> it.
+                    </li>
+                    <li><strong>Global controls:</strong> Use the top buttons to <i data-lucide="corner-down-right"
+                            class="w-4 h-4 inline-block align-text-bottom text-[var(--comment)]"></i> <strong>move
+                            selected items to the bank</strong>, <i data-lucide="archive-restore"
+                            class="w-4 h-4 inline-block align-text-bottom text-[var(--comment)]"></i> <strong>move all
+                            items to the bank</strong>, take a <i data-lucide="camera"
+                            class="w-4 h-4 inline-block align-text-bottom text-[var(--comment)]"></i>
+                        <strong>screenshot</strong>, <i data-lucide="upload"
+                            class="w-4 h-4 inline-block align-text-bottom text-[var(--comment)]"></i>
+                        <strong>import</strong> / <i data-lucide="download"
+                            class="w-4 h-4 inline-block align-text-bottom text-[var(--comment)]"></i>
+                        <strong>export</strong> your data, <strong>add examples</strong>, or <i data-lucide="image-plus"
+                            class="w-4 h-4 inline-block align-text-bottom text-[var(--comment)]"></i> <strong>upload
+                            images</strong>.
+                    </li>
                 </ul>
             </div>
         </div>
@@ -129,7 +182,8 @@
             </div>
 
             <div id="item-details-content" class="flex-1 flex flex-col gap-4">
-                <p class="text-[var(--comment)] text-center mt-10" id="empty-panel-msg">Select an item to view details
+                <p class="text-[var(--comment)] text-center mt-10" id="empty-panel-msg">Select an item to view
+                    details
                 </p>
                 <div id="selected-item-view" class="hidden flex-col gap-4">
                     <div id="selected-item-preview"
@@ -164,6 +218,7 @@
     <script src="./js/tier.js"></script>
     <script src="./js/item.js"></script>
     <script src="./js/import-export.js"></script>
+    <script src="./js/screenshot.js"></script>
     <script src="./js/main.js"></script>
 </body>
 

@@ -1,5 +1,17 @@
 closePanelBtn.addEventListener('click', deselectAll)
 
+if (moveSelectedToBankBtn) {
+    moveSelectedToBankBtn.addEventListener('click', () => {
+        if (selectedElements.length > 0) {
+            selectedElements.forEach(item => {
+                bank.appendChild(item)
+            })
+            deselectAll()
+            updatePanel()
+        }
+    })
+}
+
 itemTitleInput.addEventListener('input', (e) => {
     if (selectedElements.length === 1) {
         const el = selectedElements[0]
@@ -88,5 +100,13 @@ function updatePanel() {
         emptyPanelMsg.classList.remove('hidden')
         selectedItemView.classList.add('hidden')
         closePanelBtn.classList.add('hidden')
+    }
+
+    if (moveSelectedToBankBtn) {
+        if (selectedElements.length > 0) {
+            moveSelectedToBankBtn.classList.remove('hidden')
+        } else {
+            moveSelectedToBankBtn.classList.add('hidden')
+        }
     }
 }

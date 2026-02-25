@@ -52,7 +52,7 @@ function createTierDropZone() {
 
 function createAddBtn() {
     const addBtn = document.createElement('button')
-    addBtn.className = 'flex-1 flex items-center justify-center text-[var(--comment)] hover:text-[var(--foreground)] hover:bg-[var(--background-tertiary)] transition-colors'
+    addBtn.className = 'flex-1 flex items-center justify-center text-[var(--comment)] hover:text-[var(--green)] hover:bg-[var(--background-tertiary)] transition-colors'
     addBtn.title = 'Add tier below'
     addBtn.innerHTML = '<i data-lucide="plus" class="w-5 h-5 pointer-events-none"></i>'
     return addBtn
@@ -64,6 +64,14 @@ function createRemoveBtn() {
     removeBtn.title = 'Remove tier'
     removeBtn.innerHTML = '<i data-lucide="x" class="w-5 h-5 pointer-events-none"></i>'
     return removeBtn
+}
+
+function createMoveSelectedBtn() {
+    const moveBtn = document.createElement('button')
+    moveBtn.className = 'flex-1 flex items-center justify-center text-[var(--comment)] hover:text-[var(--cyan)] hover:bg-[var(--background-tertiary)] transition-colors border-t border-[var(--background-tertiary)]'
+    moveBtn.title = 'Add selected items to this tier'
+    moveBtn.innerHTML = '<i data-lucide="corner-up-left" class="w-5 h-5 pointer-events-none"></i>'
+    return moveBtn
 }
 
 function createDragBtn() {
@@ -81,11 +89,12 @@ function createTierSettings() {
     const actionsCol = document.createElement('div')
     actionsCol.className = 'flex-1 flex flex-col border-r-2 border-[var(--background-tertiary)]'
     const addBtn = createAddBtn()
+    const moveBtn = createMoveSelectedBtn()
     const removeBtn = createRemoveBtn()
-    actionsCol.append(addBtn, removeBtn)
+    actionsCol.append(addBtn, moveBtn, removeBtn)
     const dragBtn = createDragBtn()
     settings.append(actionsCol, dragBtn)
-    return { settings, addBtn, removeBtn, dragBtn }
+    return { settings, addBtn, moveBtn, removeBtn, dragBtn }
 }
 
 function createTier(name, colorBgClass) {
@@ -94,7 +103,7 @@ function createTier(name, colorBgClass) {
 
     const label = createTierLabel(name, colorBgClass)
     const dropZone = createTierDropZone()
-    const { settings, addBtn, removeBtn, dragBtn } = createTierSettings()
+    const { settings, addBtn, moveBtn, removeBtn, dragBtn } = createTierSettings()
 
     tierRow.append(label, dropZone, settings)
 
@@ -113,6 +122,17 @@ function createTier(name, colorBgClass) {
         const items = [...dropZone.querySelectorAll('.draggable-item')]
         items.forEach(item => bank.appendChild(item))
         tierRow.remove()
+    })
+
+    moveBtn.addEventListener('click', () => {
+        if (selectedElements.length > 0) {
+            selectedElements.forEach(item => {
+                dropZone.appendChild(item)
+            })
+            if (typeof deselectAll === 'function') {
+                deselectAll()
+            }
+        }
     })
 
     // Setup Tier reordering via drag & drop
@@ -139,9 +159,13 @@ function createTier(name, colorBgClass) {
         const offset = e.clientY - box.top - box.height / 2
 
         if (offset < 0) {
-            tierListContainer.insertBefore(draggedTier, tierRow)
+            if (draggedTier.nextElementSibling !== tierRow) {
+                tierListContainer.insertBefore(draggedTier, tierRow)
+            }
         } else {
-            tierListContainer.insertBefore(draggedTier, tierRow.nextSibling)
+            if (draggedTier.previousElementSibling !== tierRow) {
+                tierListContainer.insertBefore(draggedTier, tierRow.nextSibling)
+            }
         }
     })
 
