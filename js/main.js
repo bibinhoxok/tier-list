@@ -1,18 +1,28 @@
 // Setup drop zone for the bank initially
 setupDropZone(bank)
 
-// Initialize default tiers
-const defaultTiers = [
-    { name: 'S', color: 'bg-[var(--red)]' },
-    { name: 'A', color: 'bg-[var(--orange)]' },
-    { name: 'B', color: 'bg-[var(--yellow)]' },
-    { name: 'C', color: 'bg-[var(--green)]' },
-    { name: 'D', color: 'bg-[var(--cyan)]' }
-]
+// Try to load from local storage
+const loadedFromCache = typeof loadFromLocalStorage === 'function' ? loadFromLocalStorage() : false;
 
-defaultTiers.forEach(t => {
-    tierListContainer.appendChild(createTier(t.name, t.color))
-})
+if (!loadedFromCache) {
+    // Initialize default tiers only if no cache loaded
+    const defaultTiers = [
+        { name: 'S', color: 'bg-[var(--red)]' },
+        { name: 'A', color: 'bg-[var(--orange)]' },
+        { name: 'B', color: 'bg-[var(--yellow)]' },
+        { name: 'C', color: 'bg-[var(--green)]' },
+        { name: 'D', color: 'bg-[var(--cyan)]' }
+    ]
+
+    defaultTiers.forEach(t => {
+        tierListContainer.appendChild(createTier(t.name, t.color))
+    })
+}
+
+// Start watching for changes to auto-save
+if (typeof setupAutoSave === 'function') {
+    setupAutoSave();
+}
 
 // Reset board functionality
 if (resetBoardBtn) {
