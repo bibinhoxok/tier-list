@@ -74,7 +74,7 @@ imageUpload.addEventListener('change', (e) => {
 })
 
 // Add example items
-let numExamples = 1
+
 addExampleBtn.addEventListener('click', () => {
     for (let i = 0; i < 5; i++) {
         createDraggableItem(`Item ${numExamples++}`, true)

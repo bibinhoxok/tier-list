@@ -1,41 +1,47 @@
+function getTierListData() {
+    const data = {
+        title: tierListTitle ? tierListTitle.textContent : 'Tier List Maker',
+        tiers: [],
+        bank: []
+    }
+
+    // Serialize Tiers
+    const tierRows = document.querySelectorAll('.tier-row')
+    tierRows.forEach(tierRow => {
+        const labelContainer = tierRow.children[0]
+        const labelDiv = labelContainer.querySelector('div[contenteditable="true"]')
+        const name = labelDiv.textContent
+
+        const colorClass = Array.from(labelContainer.classList).find(cls => cls.startsWith('bg-') && !cls.includes('background'))
+
+        const tierData = {
+            name,
+            color: colorClass || 'bg-[var(--background-tertiary)]',
+            items: []
+        }
+
+        const dropZone = tierRow.children[1]
+        const items = dropZone.querySelectorAll('.draggable-item')
+        items.forEach(item => {
+            tierData.items.push(serializeItem(item))
+        })
+
+        data.tiers.push(tierData)
+    })
+
+    // Serialize Bank
+    const bankItems = bank.querySelectorAll('.draggable-item')
+    bankItems.forEach(item => {
+        data.bank.push(serializeItem(item))
+    })
+
+    return data
+}
+
 // Export button
 if (exportBtn) {
     exportBtn.addEventListener('click', () => {
-        const data = {
-            title: tierListTitle ? tierListTitle.textContent : 'Tier List Maker',
-            tiers: [],
-            bank: []
-        }
-
-        // Serialize Tiers
-        const tierRows = document.querySelectorAll('.tier-row')
-        tierRows.forEach(tierRow => {
-            const labelContainer = tierRow.children[0]
-            const labelDiv = labelContainer.querySelector('div[contenteditable="true"]')
-            const name = labelDiv.textContent
-
-            const colorClass = Array.from(labelContainer.classList).find(cls => cls.startsWith('bg-') && !cls.includes('background'))
-
-            const tierData = {
-                name,
-                color: colorClass || 'bg-[var(--background-tertiary)]',
-                items: []
-            }
-
-            const dropZone = tierRow.children[1]
-            const items = dropZone.querySelectorAll('.draggable-item')
-            items.forEach(item => {
-                tierData.items.push(serializeItem(item))
-            })
-
-            data.tiers.push(tierData)
-        })
-
-        // Serialize Bank
-        const bankItems = bank.querySelectorAll('.draggable-item')
-        bankItems.forEach(item => {
-            data.bank.push(serializeItem(item))
-        })
+        const data = getTierListData()
 
         const dataStr = "data:text/jsoncharset=utf-8," + encodeURIComponent(JSON.stringify(data))
         const downloadAnchorNode = document.createElement('a')
@@ -112,7 +118,9 @@ function loadFromJSON(data) {
     // Clear existing
     tierListContainer.innerHTML = ''
     bank.innerHTML = ''
-    deselectItem()
+    if (typeof deselectAll === 'function') {
+        deselectAll()
+    }
 
     if (tierListTitle && data.title) {
         tierListTitle.textContent = data.title

@@ -8,6 +8,8 @@ const importUpload = document.getElementById('import-upload')
 const resetBoardBtn = document.getElementById('reset-board-btn')
 const tierListTitle = document.getElementById('tier-list-title')
 const moveSelectedToBankBtn = document.getElementById('move-selected-to-bank-btn')
+const undoBtn = document.getElementById('undo-btn')
+const redoBtn = document.getElementById('redo-btn')
 
 // Panel elements
 const emptyPanelMsg = document.getElementById('empty-panel-msg')
@@ -21,6 +23,18 @@ const closePanelBtn = document.getElementById('close-panel-btn')
 let draggedElements = []
 let draggedTier = null
 let selectedElements = []
+
+// History State
+window.isHistoryAction = false
+const maxHistory = 50
+let stateHistory = []
+let currentStateIndex = -1
+
+// Cache State
+const CACHE_KEY = 'tierListMakerState'
+
+// Item State
+let numExamples = 1
 
 // UI Configuration
 const Z_INDEX = {
