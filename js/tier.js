@@ -6,7 +6,7 @@ function createPalette() {
 
 function createLabelText(name) {
     const label = document.createElement('div')
-    label.className = 'w-full outline-none text-center px-1 break-words'
+    label.className = 'w-full outline-none text-center text-[var(--foreground)] text-shadow-lg/30 px-1 break-words'
     label.contentEditable = 'true'
     label.spellcheck = false
     label.textContent = name
@@ -68,7 +68,7 @@ function createRemoveBtn() {
 
 function createMoveSelectedBtn() {
     const moveBtn = document.createElement('button')
-    moveBtn.className = 'flex-1 flex items-center justify-center text-[var(--comment)] hover:text-[var(--cyan)] hover:bg-[var(--background-tertiary)] transition-colors border-t border-[var(--background-tertiary)]'
+    moveBtn.className = 'flex-1 flex items-center justify-center text-[var(--comment)] hover:text-[var(--cyan)] hover:bg-[var(--background-tertiary)] transition-colors'
     moveBtn.title = 'Add selected items to this tier'
     moveBtn.innerHTML = '<i data-lucide="corner-up-left" class="w-5 h-5 pointer-events-none"></i>'
     return moveBtn
@@ -85,15 +85,23 @@ function createDragBtn() {
 
 function createTierSettings() {
     const settings = document.createElement('div')
-    settings.className = 'w-12 sm:w-16 shrink-0 bg-[var(--background-secondary)] border-l-2 border-[var(--background-tertiary)] flex transition-opacity duration-200'
-    const actionsCol = document.createElement('div')
-    actionsCol.className = 'flex-1 flex flex-col border-r-2 border-[var(--background-tertiary)]'
-    const addBtn = createAddBtn()
+    settings.className = 'w-20 sm:w-28 shrink-0 bg-[var(--background-secondary)] border-l-2 border-[var(--background-tertiary)] flex transition-opacity duration-200'
+
+    // Column for adding selected items
+    const moveCol = document.createElement('div')
+    moveCol.className = 'flex-[1.5] sm:flex-1 flex flex-col border-r-2 border-[var(--background-tertiary)]'
     const moveBtn = createMoveSelectedBtn()
+    moveCol.append(moveBtn)
+
+    // Column for add/remove tier
+    const modifyCol = document.createElement('div')
+    modifyCol.className = 'flex-1 flex flex-col border-r-2 border-[var(--background-tertiary)]'
+    const addBtn = createAddBtn()
     const removeBtn = createRemoveBtn()
-    actionsCol.append(addBtn, moveBtn, removeBtn)
+    modifyCol.append(addBtn, removeBtn)
+
     const dragBtn = createDragBtn()
-    settings.append(actionsCol, dragBtn)
+    settings.append(moveCol, modifyCol, dragBtn)
     return { settings, addBtn, moveBtn, removeBtn, dragBtn }
 }
 
