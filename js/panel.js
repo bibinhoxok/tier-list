@@ -12,6 +12,18 @@ if (moveSelectedToBankBtn) {
     })
 }
 
+if (moveSelectedToTempBankBtn) {
+    moveSelectedToTempBankBtn.addEventListener('click', () => {
+        if (selectedElements.length > 0) {
+            selectedElements.forEach(item => {
+                tempBank.appendChild(item)
+            })
+            deselectAll()
+            updatePanel()
+        }
+    })
+}
+
 itemTitleInput.addEventListener('input', (e) => {
     if (selectedElements.length === 1) {
         const el = selectedElements[0]
@@ -107,6 +119,14 @@ function updatePanel() {
             moveSelectedToBankBtn.classList.remove('hidden')
         } else {
             moveSelectedToBankBtn.classList.add('hidden')
+        }
+    }
+
+    if (tempBankControls) {
+        if (selectedElements.length > 0) {
+            tempBankControls.classList.remove('invisible')
+        } else {
+            tempBankControls.classList.add('invisible')
         }
     }
 }

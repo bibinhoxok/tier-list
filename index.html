@@ -9,7 +9,7 @@
     <!-- Tailwind CSS CDN from unpkg -->
     <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
+    <script src="https://unpkg.com/html-to-image@1.11.13/dist/html-to-image.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
@@ -138,6 +138,25 @@
                 <!-- Draggable items will be appended here -->
             </div>
 
+            <!-- Temporary Bank Header -->
+            <div class="w-full flex items-baseline pb-1 gap-2 mt-6 mb-2">
+                <h2 class="text-2xl font-bold text-[var(--foreground)] m-0 leading-none">Temporary Bank</h2>
+                <span class="text-sm text-[var(--red)] leading-none">(Items here will not be saved)</span>
+                <div class="ml-auto flex invisible" id="temp-bank-controls">
+                    <button id="move-selected-to-temp-bank-btn"
+                        class="bg-[var(--current-line)] hover:bg-[var(--red)] text-[var(--foreground)] hover:text-[var(--background-primary)] font-medium py-1.5 px-2.5 rounded transition-colors shadow-sm cursor-pointer inline-flex items-center gap-2"
+                        title="Move selected items to temporary bank">
+                        <i data-lucide="corner-down-right" class="w-5 h-5 pointer-events-none"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Temporary Bank Container -->
+            <div class="w-full bg-[var(--background-secondary)] border-2 border-[var(--comment)] border-dashed rounded-lg shadow-inner min-h-[100px] p-4 drop-zone flex flex-wrap gap-2 content-start transition-colors [&.hovered]:bg-[var(--foreground)]/5"
+                id="temp-bank">
+                <!-- Temporary items will be appended here -->
+            </div>
+
             <!-- Instructions -->
             <div class="w-full mt-8 text-[var(--foreground)] text-sm px-2 mb-4">
                 <h2 class="text-2xl font-bold text-[var(--foreground)] w-full text-center lg:text-left lg:w-auto mb-2">
@@ -151,6 +170,9 @@
                     <li><strong>Shift + Click</strong> to select a range of items between your last selection and the
                         clicked item.</li>
                     <li><strong>Ctrl + Shift + Click</strong> to deselect a specific item.</li>
+                    <li><strong>Ctrl + Z</strong> to undo your last action, and <strong>Ctrl + Y</strong> or
+                        <strong>Ctrl + Shift + Z</strong> to redo.
+                    </li>
                     <li><strong>Select an item</strong> to add a custom title or notes in the side panel.</li>
                     <li><strong>Click a tier label</strong> to edit its name or change its color palette.</li>
                     <li><strong>Tier controls:</strong> Use the buttons on the right of a tier to <i data-lucide="plus"
@@ -167,7 +189,11 @@
                             class="w-4 h-4 inline-block align-text-bottom text-[var(--comment)]"></i> <strong>move
                             selected items to the bank</strong>, <i data-lucide="archive-restore"
                             class="w-4 h-4 inline-block align-text-bottom text-[var(--comment)]"></i> <strong>move all
-                            items to the bank</strong>, take a <i data-lucide="camera"
+                            items to the bank</strong>, <i data-lucide="undo"
+                            class="w-4 h-4 inline-block align-text-bottom text-[var(--comment)]"></i>
+                        <strong>undo</strong>, <i data-lucide="redo"
+                            class="w-4 h-4 inline-block align-text-bottom text-[var(--comment)]"></i>
+                        <strong>redo</strong>, take a <i data-lucide="camera"
                             class="w-4 h-4 inline-block align-text-bottom text-[var(--comment)]"></i>
                         <strong>screenshot</strong>, <i data-lucide="upload"
                             class="w-4 h-4 inline-block align-text-bottom text-[var(--comment)]"></i>
@@ -177,6 +203,8 @@
                             class="w-4 h-4 inline-block align-text-bottom text-[var(--comment)]"></i> <strong>upload
                             images</strong>.
                     </li>
+                    <li><strong>Auto-save:</strong> Your tier list is automatically saved in your browser, but items
+                        placed in the <strong>Temporary Bank</strong> will not be saved.</li>
                 </ul>
             </div>
         </div>

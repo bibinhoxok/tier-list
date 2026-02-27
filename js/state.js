@@ -1,5 +1,6 @@
 // DOM Elements
 const bank = document.getElementById('bank')
+const tempBank = document.getElementById('temp-bank')
 const imageUpload = document.getElementById('image-upload')
 const addExampleBtn = document.getElementById('add-example-btn')
 const tierListContainer = document.getElementById('tier-list-container')
@@ -8,6 +9,8 @@ const importUpload = document.getElementById('import-upload')
 const resetBoardBtn = document.getElementById('reset-board-btn')
 const tierListTitle = document.getElementById('tier-list-title')
 const moveSelectedToBankBtn = document.getElementById('move-selected-to-bank-btn')
+const moveSelectedToTempBankBtn = document.getElementById('move-selected-to-temp-bank-btn')
+const tempBankControls = document.getElementById('temp-bank-controls')
 const undoBtn = document.getElementById('undo-btn')
 const redoBtn = document.getElementById('redo-btn')
 

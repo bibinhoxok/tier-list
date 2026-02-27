@@ -1,5 +1,6 @@
 // Setup drop zone for the bank initially
 setupDropZone(bank)
+setupDropZone(tempBank)
 
 // Try to load from local storage
 const loadedFromCache = typeof loadFromLocalStorage === 'function' ? loadFromLocalStorage() : false;

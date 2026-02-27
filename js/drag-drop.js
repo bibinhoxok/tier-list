@@ -25,7 +25,7 @@ function setupDropZone(zone) {
     zone.addEventListener('dragenter', (e) => {
         if (draggedTier) return
         e.preventDefault()
-        if (zone !== bank || (draggedElements.length > 0 && draggedElements[0].parentElement !== bank)) {
+        if ((zone !== bank && zone !== tempBank) || (draggedElements.length > 0 && draggedElements[0].parentElement !== zone)) {
             zone.classList.add('hovered')
         }
     })
