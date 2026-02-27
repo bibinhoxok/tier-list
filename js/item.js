@@ -75,7 +75,24 @@ imageUpload.addEventListener('change', (e) => {
 
 // Add example items
 
-addExampleBtn.addEventListener('click', () => {
+addExampleBtn.addEventListener('click', async () => {
+    const hasItems = document.querySelectorAll('.draggable-item').length > 0;
+
+    if (!hasItems) {
+        try {
+            const response = await fetch('./data/tier-list-maker_sample-tier-list_2026-02-25_13-53-55.json');
+            if (response.ok) {
+                const data = await response.json();
+                if (typeof loadFromJSON === 'function') {
+                    loadFromJSON(data);
+                    return;
+                }
+            }
+        } catch (err) {
+            console.error('Failed to load example data:', err);
+        }
+    }
+
     for (let i = 0; i < 5; i++) {
         createDraggableItem(`Item ${numExamples++}`, true)
     }
