@@ -117,8 +117,30 @@ function updatePanel() {
     if (moveSelectedToBankBtn) {
         if (selectedElements.length > 0) {
             moveSelectedToBankBtn.classList.remove('hidden')
+            moveSelectedToBankBtn.classList.add('inline-flex')
         } else {
             moveSelectedToBankBtn.classList.add('hidden')
+            moveSelectedToBankBtn.classList.remove('inline-flex')
+        }
+    }
+
+    if (resetBoardBtn) {
+        if (selectedElements.length > 0) {
+            resetBoardBtn.classList.remove('hidden')
+            resetBoardBtn.classList.add('inline-flex')
+        } else {
+            resetBoardBtn.classList.add('hidden')
+            resetBoardBtn.classList.remove('inline-flex')
+        }
+    }
+
+    if (moveSelectedToBankDivider) {
+        if (selectedElements.length > 0) {
+            moveSelectedToBankDivider.classList.remove('hidden')
+            moveSelectedToBankDivider.classList.add('inline-block')
+        } else {
+            moveSelectedToBankDivider.classList.add('hidden')
+            moveSelectedToBankDivider.classList.remove('inline-block')
         }
     }
 
@@ -129,4 +151,14 @@ function updatePanel() {
             tempBankControls.classList.add('invisible')
         }
     }
+
+    document.querySelectorAll('.tier-move-col').forEach(btn => {
+        if (selectedElements.length > 0) {
+            btn.classList.remove('hidden')
+            btn.classList.add('flex')
+        } else {
+            btn.classList.add('hidden')
+            btn.classList.remove('flex')
+        }
+    })
 }

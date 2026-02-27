@@ -13,6 +13,7 @@ const moveSelectedToTempBankBtn = document.getElementById('move-selected-to-temp
 const tempBankControls = document.getElementById('temp-bank-controls')
 const undoBtn = document.getElementById('undo-btn')
 const redoBtn = document.getElementById('redo-btn')
+const moveSelectedToBankDivider = document.getElementById('move-selected-to-bank-divider')
 
 // Panel elements
 const emptyPanelMsg = document.getElementById('empty-panel-msg')
