@@ -77,19 +77,15 @@ imageUpload.addEventListener('change', (e) => {
 
 addExampleBtn.addEventListener('click', async () => {
     const hasItems = document.querySelectorAll('.draggable-item').length > 0;
-
+    console.log(hasItems)
     if (!hasItems) {
         try {
-            const response = await fetch('./data/tier-list-maker_sample-tier-list_2026-02-25_13-53-55.json');
-            if (response.ok) {
-                const data = await response.json();
-                if (typeof loadFromJSON === 'function') {
-                    loadFromJSON(data);
-                    return;
-                }
+            if (typeof sampleTierListData !== 'undefined' && typeof loadFromJSON === 'function') {
+                loadFromJSON(sampleTierListData)
+                return
             }
         } catch (err) {
-            console.error('Failed to load example data:', err);
+            console.error('Failed to load example data:', err)
         }
     }
 
