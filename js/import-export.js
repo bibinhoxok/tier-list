@@ -9,7 +9,7 @@ function getTierListData() {
     const tierRows = document.querySelectorAll('.tier-row')
     tierRows.forEach(tierRow => {
         const labelContainer = tierRow.children[0]
-        const labelDiv = labelContainer.querySelector('div[contenteditable="true"]')
+        const labelDiv = labelContainer.querySelector('div[contenteditable="plaintext-only"]')
         const name = labelDiv.textContent
 
         const colorClass = Array.from(labelContainer.classList).find(cls => cls.startsWith('bg-') && !cls.includes('background'))

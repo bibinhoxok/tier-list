@@ -7,7 +7,7 @@ function createPalette() {
 function createLabelText(name) {
     const label = document.createElement('div')
     label.className = 'w-full outline-none text-center text-[var(--foreground)] text-shadow-lg/30 px-1 break-words'
-    label.contentEditable = 'true'
+    label.contentEditable = 'plaintext-only'
     label.spellcheck = false
     label.textContent = name
     return label

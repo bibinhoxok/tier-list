@@ -18,6 +18,10 @@ if (!loadedFromCache) {
     defaultTiers.forEach(t => {
         tierListContainer.appendChild(createTier(t.name, t.color))
     })
+
+    if (tierListTitle) {
+        tierListTitle.textContent = 'Tier List Maker (edit title here)'
+    }
 }
 
 // Start watching for changes to auto-save
@@ -39,6 +43,27 @@ document.addEventListener('click', (e) => {
         if (typeof deselectAll === 'function') {
             deselectAll()
         }
+    }
+})
+
+// Prevent line breaks and tabs in contenteditable elements
+document.addEventListener('keydown', (e) => {
+    const editable = e.target.closest ? e.target.closest('[contenteditable]') : null;
+    if (editable) {
+        if (e.key === 'Enter') {
+            e.preventDefault()
+            editable.blur()
+        }
+    }
+})
+
+document.addEventListener('paste', (e) => {
+    const editable = e.target.closest ? e.target.closest('[contenteditable]') : null;
+    if (editable) {
+        e.preventDefault()
+        const text = (e.clipboardData || window.clipboardData).getData('text/plain')
+        const cleanText = text.replace(/[\r\n\t]+/g, ' ')
+        document.execCommand('insertText', false, cleanText)
     }
 })
 
